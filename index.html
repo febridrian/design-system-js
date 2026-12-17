@@ -28903,6 +28903,8 @@ export declare const TimePickerModal: React.ForwardRefExoticComponent<Omit<TimeP
   };
   /** Standalone SVG string (token colours with hex fallbacks) for use outside React, or null. */
   Illustration.svg = function (name, size) { var inner = illInner(illKey(name), "s" + (++jskIllUid).toString(36)); return inner ? illSvg(inner, size || 200) : null; };
+  /* Artwork loaded before the bundle as window.JSK_ILLUSTRATIONS = { art, meta } (e.g. a site's illustrations-jobseeker.js) registers itself. */
+  try { if (window.JSK_ILLUSTRATIONS) Illustration.register(window.JSK_ILLUSTRATIONS.art, window.JSK_ILLUSTRATIONS.meta); } catch (e) {}
 
   /* ---------- PhoneInput ---------- */
   Object.assign(JSK_I18N.msgs.id, { "Phone number": "Nomor telepon", "Country code": "Kode negara", "Search country": "Cari negara", "No country found": "Negara tidak ditemukan",
@@ -29217,7 +29219,7 @@ export declare const TimePickerModal: React.ForwardRefExoticComponent<Omit<TimeP
     return h("section", Object.assign(omit(props, ["slidesPerView", "gap", "loop", "autoplay", "controls", "dots", "dotSize", "index", "defaultIndex", "onIndexChange", "label", "itemLabel", "className", "children", "aria-label"]), {
         ref: ncRef(own, ref), "aria-roledescription": T("Carousel"), "aria-label": label,
         className: ncCx("jsk-cr", "jsk-cr--" + controls, drag ? "is-dragging" : "", props.className), onKeyDown: onKey,
-        onMouseEnter: function () { setHover(true); }, onMouseLeave: function () { setHover(false); },
+        onMouseEnter: function () { setHover(true); }, onMouseLeave: function () { setHover(false); }, onFocus: function () { setHover(true); }, onBlur: function (e) { if (!e.currentTarget.contains(e.relatedTarget)) setHover(false); },
         onFocus: function () { setHover(true); }, onBlur: function (e) { if (!e.currentTarget.contains(e.relatedTarget)) setHover(false); } }),
       h("div", { className: "jsk-cr__viewport" },
         h("div", { id: uid, ref: track, className: "jsk-cr__track", "aria-live": live, style: { transform: "translateX(" + tx + ")", gap: gap + "px" },
