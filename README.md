@@ -1,40 +1,38 @@
-# Jobseeker Design · v2
+# Jobseeker Design
 
-Documentation site for **Jobseeker Design (JDS)**, the design system for every Jobseeker product: tokens, 150 React components, patterns, product themes and resources.
+Situs dokumentasi Jobseeker Design System: foundations (warna, tipografi, spacing, motion, ikon, ilustrasi), semua komponen dengan demo, panduan EN/ID, props, info Figma, pola produk, dan unduhan.
 
-The whole site is one static file, `index.html` (about 7.7 MB). It needs no build step and no server code.
+## Isi folder
 
-## Run it locally
+| File | Fungsi |
+|---|---|
+| `index.html` | Seluruh situs: halaman, kode komponen (bundle.js/css), token, panduan, data Figma |
+| `icons-jobseeker.js` | 1.299 ikon (4 gaya) untuk halaman Ikon dan unduhan |
+| `illustrations-jobseeker.js` | 110 ilustrasi untuk halaman Ilustrasi |
+| `downloads/mobile/` | Token iOS, Android, dan Flutter yang dirakit jadi ZIP di halaman Unduhan |
+| `.nojekyll` | Supaya GitHub Pages menyajikan file apa adanya |
 
-Open `index.html` in a browser, or serve the folder:
+Semua file wajib ikut diunggah, dengan struktur folder seperti ini.
+
+## Publish ke GitHub Pages
+
+1. Buat repository baru di GitHub (mis. `jobseeker-design`).
+2. Unggah seluruh isi folder ini ke root repository (Add file → Upload files), lalu Commit.
+3. Buka **Settings → Pages**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu Save.
+4. Tunggu 1–2 menit. Situs tampil di `https://<username>.github.io/<nama-repo>/`.
+
+Lewat terminal:
 
 ```bash
-npx serve .
-# or
-python3 -m http.server 8000
+git init && git add . && git commit -m "Jobseeker Design site"
+git branch -M main
+git remote add origin https://github.com/<username>/<nama-repo>.git
+git push -u origin main
 ```
 
-## Publish with GitHub Pages
+## Catatan
 
-This repository already contains the workflow `.github/workflows/pages.yml`.
-
-1. Push the repository to GitHub (branch `main`).
-2. In the repository go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. The workflow deploys on every push to `main`. The address appears in **Actions** and in **Settings → Pages**, usually `https://<user>.github.io/<repository>/`.
-
-## What it loads from the internet
-
-| Resource | Source |
-|---|---|
-| React 18.3.1 and ReactDOM | cdnjs.cloudflare.com |
-| Plus Jakarta Sans and JetBrains Mono | Google Fonts |
-
-Everything else (tokens, component bundle, previews, 1,172 icons in four styles, flags, product logos) is embedded in `index.html`.
-
-## Links
-
-Pages use hash links, so they work on any host without server configuration, for example `#components`, `#c-Button`, `#colors` or `#icon-bell-01`.
-
-## Source
-
-The site is generated from the Propel design system artifact (namespace `window.Jobseeker`). To update it, regenerate `index.html` from Propel and push the new file.
+- Situs memuat React 18 dan font Plus Jakarta Sans dari CDN (cdnjs, Google Fonts), jadi perlu internet.
+- Navigasi memakai hash (`#components`, `#c-Button`), jadi tidak perlu pengaturan server atau halaman 404 khusus.
+- Membuka `index.html` langsung dari disk (file://) bisa jalan, tetapi halaman Ikon/Ilustrasi dan unduhan token mobile butuh server. Untuk mencoba di komputer: `python3 -m http.server` lalu buka http://localhost:8000.
+- Tombol "Beri masukan" di luar Claude mengarah ke halaman Kontribusi.
